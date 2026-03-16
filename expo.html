@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Semáforo Tecnologías Universitarias</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#eef2f7;
+text-align:center;
+margin:0;
+padding:20px;
+}
+
+h1{
+margin-bottom:20px;
+}
+
+.contenedor{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:50px;
+flex-wrap:wrap;
+}
+
+.semaforo{
+background:#333;
+width:130px;
+padding:20px;
+border-radius:20px;
+}
+
+.luz{
+width:70px;
+height:70px;
+border-radius:50%;
+margin:15px auto;
+opacity:0.3;
+transition:0.5s;
+}
+
+.roja{background:red;}
+.amarilla{background:yellow;}
+.verde{background:limegreen;}
+
+.activa{
+opacity:1;
+box-shadow:0 0 25px white;
+}
+
+.info{
+max-width:600px;
+padding:20px;
+border-radius:15px;
+background:white;
+box-shadow:0 0 15px rgba(0,0,0,0.2);
+transition:0.5s;
+}
+
+.botones button{
+margin:10px;
+padding:12px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-weight:bold;
+font-size:14px;
+}
+
+.btn-verde{background:limegreen;color:white;}
+.btn-amarillo{background:gold;}
+.btn-rojo{background:red;color:white;}
+
+img{
+width:100%;
+border-radius:10px;
+margin-top:10px;
+}
+
+iframe{
+margin-top:10px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚦 Tecnologías Actuales para Universitarios</h1>
+
+<div class="contenedor">
+
+<div class="semaforo">
+<div class="luz roja" id="rojo"></div>
+<div class="luz amarilla" id="amarillo"></div>
+<div class="luz verde" id="verde"></div>
+</div>
+
+<div class="info" id="contenido"></div>
+
+</div>
+
+<div class="botones">
+
+<button class="btn-verde" onclick="activarVerde()">Sí entendí</button>
+
+<button class="btn-amarillo" onclick="activarAmarillo()">Medio entendí</button>
+
+<button class="btn-rojo" onclick="activarRojo()">No entendí</button>
+
+</div>
+
+<script>
+
+function limpiar(){
+document.getElementById("rojo").classList.remove("activa");
+document.getElementById("amarillo").classList.remove("activa");
+document.getElementById("verde").classList.remove("activa");
+}
+
+function activarVerde(){
+
+limpiar();
+document.getElementById("verde").classList.add("activa");
+
+document.getElementById("contenido").innerHTML=`
+
+<h2>🟢 Sí entendí</h2>
+
+<p>
+Las tecnologías actuales permiten a los estudiantes universitarios mejorar
+su aprendizaje y organización académica.
+</p>
+
+<p>
+Hoy en día existen plataformas educativas como aulas virtuales,
+bibliotecas digitales y herramientas colaborativas que permiten
+trabajar en equipo incluso a distancia.
+</p>
+
+<p>
+También se utilizan aplicaciones para tomar apuntes,
+realizar investigaciones, crear presentaciones y guardar archivos
+en la nube como Google Drive o OneDrive.
+</p>
+
+<p>
+Estas herramientas ayudan a ahorrar tiempo,
+facilitan el acceso a información confiable
+y fomentan un aprendizaje más dinámico.
+</p>
+
+<img src="https://cdn.pixabay.com/photo/2015/07/17/22/43/student-849825_1280.jpg">
+
+`;
+
+}
+
+function activarAmarillo(){
+
+limpiar();
+document.getElementById("amarillo").classList.add("activa");
+
+document.getElementById("contenido").innerHTML=`
+
+<h2>🟡 Medio entendí</h2>
+
+<p>
+La tecnología es una herramienta importante para los estudiantes,
+ya que permite buscar información rápidamente en internet
+y desarrollar tareas de forma digital.
+</p>
+
+<p>
+Programas como editores de texto, hojas de cálculo
+y aplicaciones para presentaciones ayudan a mejorar
+la calidad de los trabajos académicos.
+</p>
+
+<p>
+Sin embargo, también es importante aprender a usar
+la tecnología de forma responsable,
+evitando distracciones y verificando
+que las fuentes de información sean confiables.
+</p>
+
+<p>
+Cuando se usa correctamente, la tecnología puede
+convertirse en un gran apoyo para el aprendizaje universitario.
+</p>
+
+<img src="https://cdn.pixabay.com/photo/2016/11/19/14/00/code-1839406_1280.jpg">
+
+`;
+
+}
+
+function activarRojo(){
+
+limpiar();
+document.getElementById("rojo").classList.add("activa");
+
+document.getElementById("contenido").innerHTML=`
+
+<h2>🔴 No entendí</h2>
+
+<p>
+Las tecnologías actuales son herramientas digitales
+que ayudan a los estudiantes a aprender,
+investigar y comunicarse con mayor facilidad.
+</p>
+
+<p>
+Antes los estudiantes dependían principalmente
+de libros físicos y bibliotecas,
+pero ahora pueden acceder a miles de recursos
+educativos desde internet.
+</p>
+
+<p>
+Las clases virtuales, plataformas educativas
+y herramientas digitales permiten estudiar
+desde cualquier lugar y mejorar la organización académica.
+</p>
+
+<p>
+Mira este video para entender mejor cómo la tecnología
+está cambiando la educación universitaria:
+</p>
+
+<iframe width="100%" height="315"
+src="https://www.youtube.com/embed/2ePf9rue1Ao"
+title="Tecnología en la educación"
+frameborder="0"
+allowfullscreen>
+</iframe>
+
+`;
+
+}
+
+activarVerde();
+
+</script>
+
+</body>
+</html>
